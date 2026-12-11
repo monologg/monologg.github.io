@@ -107,6 +107,8 @@ curl -fsS -G &quot;$PUSH_URL&quot; \
 &lt;h2&gt;모니터를 등록했으면 대상을 일부러 멈춰 알림이 오는지 확인합니다&lt;/h2&gt;
 &lt;p&gt;Uptime Kuma 대시보드가 전부 초록색인데 알림은 가지 않는 상태를 겪은 적이 있습니다. Discord 알림을 등록하고 「테스트」 버튼으로 시험 메시지까지 받았는데, 정작 그 알림이 연결된 모니터는 하나도 없었습니다. &lt;strong&gt;Kuma 알림 설정의 「테스트」 버튼은 웹훅 주소가 맞는지만 확인합니다.&lt;/strong&gt; 알림을 만들 때 「기존 모니터에 모두 적용」을 켜거나, 모니터 편집 화면에서 그 알림을 켜야 연결됩니다.&lt;/p&gt;
 &lt;p&gt;그래서 무엇을 등록하든 마지막에는 일부러 장애를 냅니다. 아무것도 열려 있지 않은 포트라 반드시 실패하는 주소(&lt;code&gt;http://127.0.0.1:9&lt;/code&gt;)를 임시 모니터로 등록해 알림이 오는지 보고 지웁니다. 서비스 컨테이너를 멈춰 보고, Kuma를 멈춰 UptimeRobot의 알림이 오는지도 봅니다.&lt;/p&gt;
+&lt;p&gt;아래는 서비스 A를 멈췄다가 다시 켰을 때 Discord로 온 알림입니다.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;./kuma-discord-alert.png&quot; alt=&quot;Discord 채널에 Uptime Kuma가 보낸 알림 두 개. 위는 서비스 A가 502 응답으로 내려갔다는 빨간 알림이고, 아래는 2분 뒤 다시 올라왔다는 초록 알림이다.&quot; /&gt;&lt;/p&gt;
 &lt;p&gt;새 서비스를 올릴 때는 이 순서로 합니다.&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;HTTP 모니터를 등록합니다.&lt;/li&gt;
